@@ -37,7 +37,16 @@ public final class Rational implements Comparable<Rational> {
 	 * @return GCD of the two arguments
 	 */
 	public static long gcd(long a, long b) {
-		return 0; // TODO
+		a = math.abs(a);
+		b = math.abs(b);
+
+		while (b != 0){
+			long temp = b;
+			b = a % b;
+			a = temp;
+		}
+		
+		return a; // TODO
 	}
 
 	/**
@@ -56,6 +65,7 @@ public final class Rational implements Comparable<Rational> {
 	// Internal constructor so that intermediate computatiosn can get bigger than
 	// the size of an int.
 	private Rational (long m, long n) {
+		
 		// TODO: Error checks and canonicalization (n cannot be negative and m,n must be in lowest terms)
 		// Leave these last lines in place:
 		num = Math.toIntExact(m); // will throw ArithmeticException if out of range
